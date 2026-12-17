@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Compartilhar localização</title>
+</head>
+<body>
+<h2>Compartilhar localização</h2>
+<button onclick="localizar()">Compartilhar minha localização</button>
+<p id="resultado"></p>
+
+<script>
+function localizar() {
+  if (!navigator.geolocation) {
+    document.getElementById("resultado").innerText =
+      "Localização não suportada.";
+    return;
+  }
+
+  navigator.geolocation.getCurrentPosition(
+    function(posicao) {
+      const lat = posicao.coords.latitude;
+      const lon = posicao.coords.longitude;
+
+      document.getElementById("resultado").innerHTML =
+        `Localização autorizada!<br>
+        <a target="_blank" href="https://www.google.com/maps?q=${lat},${lon}">
+        Ver no Google Maps</a>`;
+    },
+    function() {
+      document.getElementById("resultado").innerText =
+        "Permissão não concedida.";
+    }
+  );
+}
+</script>
+</body>
+</html>
